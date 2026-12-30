@@ -45,6 +45,21 @@ public class SecurityConfig {
                                 writeJsonError(response, HttpServletResponse.SC_FORBIDDEN, "Access denied"))
                 )
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/favicon.ico",
+                                "/*.svg",
+                                "/*.png",
+                                "/login",
+                                "/categories",
+                                "/employees",
+                                "/assignments",
+                                "/users",
+                                "/maintenance"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
 

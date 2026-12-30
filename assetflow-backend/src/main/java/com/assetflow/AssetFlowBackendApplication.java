@@ -10,6 +10,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.util.StringUtils;
 
 @SpringBootApplication
 @Slf4j
@@ -25,10 +26,14 @@ public class AssetFlowBackendApplication {
             PasswordEncoder passwordEncoder,
             @Value("${app.admin.name}") String adminName,
             @Value("${app.admin.email}") String adminEmail,
-            @Value("${app.admin.password}") String adminPassword
+            @Value("${app.admin.password:}") String adminPassword
     ) {
         return args -> {
             if (!userRepository.existsByEmail(adminEmail)) {
+                if (!StringUtils.hasText(adminPassword)) {
+                    log.warn("No admin user exists for '{}' and ADMIN_DEFAULT_PASSWORD is not set; skipping bootstrap", adminEmail);
+                    return;
+                }
                 User admin = new User();
                 admin.setName(adminName);
                 admin.setEmail(adminEmail);
