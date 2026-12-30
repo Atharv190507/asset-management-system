@@ -1,0 +1,16 @@
+- [x] Add JPA, PostgreSQL, and Validation dependencies to `pom.xml`
+- [x] Remove Lombok dependency and version from `pom.xml`
+- [x] Configure database properties in `application.properties`
+- [x] Create `AssetCondition` and `AssetStatus` enums
+- [x] Create `Category` and `Asset` entities with manual getters/setters
+- [x] Create `CategoryRepository` and `AssetRepository` interfaces
+- [x] Create `ResourceNotFoundException` and `GlobalExceptionHandler`
+- [x] Create `CategoryService` and `AssetService`
+- [x] Create `CategoryController` and `AssetController` REST endpoints
+- [x] Update `HomeController` with page mappings for `/categories` and `/assets`
+- [x] Update `index.html` navbar and buttons
+- [x] Create `categories.html` Thymeleaf page with jQuery-like dynamic fetch CRUD
+- [x] Create `assets.html` Thymeleaf page with dropdown integration and badge colors
+- [x] Update `style.css` with table, form, badge, and action styles
+- [x] Setup PostgreSQL database `assetflow_db` and test startup
+- [x] Verify functionality via browser subagent
